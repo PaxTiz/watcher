@@ -2,13 +2,14 @@ import { subscriptionsSync } from "@watcher/database";
 import { createError, defineEventHandler, getQuery, getRequestHeader } from "nuxt/server";
 
 import { useLogger } from "#framework";
-import { valid_websub_signature, websub_enabled } from "#server/utils/websub";
+import { valid_websub_signature, valid_websub_token, websub_enabled } from "#server/utils/websub";
 
 const logger = () => useLogger("api.websub.youtube");
 
 export default defineEventHandler(async (event) => {
-  const channel_id = String(getQuery(event).channel_id ?? "");
-  if (!websub_enabled() || !channel_id) {
+  const query = getQuery(event);
+  const channel_id = String(query.channel_id ?? "");
+  if (!websub_enabled() || !channel_id || !valid_websub_token(channel_id, query.token)) {
     throw createError({ statusCode: 404 });
   }
 

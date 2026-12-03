@@ -7,7 +7,8 @@
   "scripts": {
     "db:migrations:run": "node --env-file=../../apps/client/.env ./node_modules/kysely-ctl/dist/bin.mjs migrate up",
     "db:migrations:rollback": "node --env-file=../../apps/client/.env ./node_modules/kysely-ctl/dist/bin.mjs migrate down",
-    "db:migrations:create": "node --env-file=../../apps/client/.env ./node_modules/kysely-ctl/dist/bin.mjs migrate make"
+    "db:migrations:create": "node --env-file=../../apps/client/.env ./node_modules/kysely-ctl/dist/bin.mjs migrate make",
+    "typecheck": "tsc -p ."
   },
   "dependencies": {
     "@watcher/common": "workspace:",
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
-    "kysely-ctl": "^0.22.0"
+    "kysely-ctl": "^0.22.0",
+    "typescript": "catalog:"
   }
 }

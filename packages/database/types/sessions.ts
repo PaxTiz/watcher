@@ -18,6 +18,8 @@ export type FindActiveWithUserOutput =
       DatabaseSchema["users"] & {
         google_id: string | null;
         twitch_id: string | null;
+        google_invalid_at: DatabaseSchema["credentials"]["invalid_at"];
+        twitch_invalid_at: DatabaseSchema["credentials"]["invalid_at"];
       })
   | undefined;
 

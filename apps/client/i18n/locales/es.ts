@@ -189,6 +189,8 @@ export default {
   integrations: {
     linked: "Conectado",
     unlinked: "No conectado",
+    expired: "Hay que volver a conectar",
+    reconnect: "Reconectar",
     link: "Vincular",
     disconnect: {
       action: "Desconectar",

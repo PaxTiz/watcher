@@ -2,6 +2,8 @@ import type { CredentialsType, SessionLoginWith, UserResource } from "@watcher/c
 
 declare module "#auth-utils" {
   interface User extends UserResource {
+    expired_integrations?: Record<CredentialsType, boolean>;
+
     login_with: {
       integration: SessionLoginWith;
       id: string;

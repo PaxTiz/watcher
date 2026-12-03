@@ -59,10 +59,6 @@ export default defineNuxtConfig({
     defaultLocale: "en",
   },
 
-  sitemap: {
-    enabled: false,
-  },
-
   ogImage: {
     enabled: false,
   },
@@ -87,6 +83,8 @@ export default defineNuxtConfig({
   },
 
   i18n: {
-    strategy: "prefix_and_default",
+    strategy: "prefix_except_default",
+    detectBrowserLanguage: false,
+    baseUrl: "https://watcher.app",
   },
 });

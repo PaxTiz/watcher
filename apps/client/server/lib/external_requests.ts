@@ -27,7 +27,8 @@ const add_counts = (hour: string, name: string, counts: Counts) => {
 export const record_external_request = (name: string, status: number | null) => {
   add_counts(hour_of(Date.now()), name, {
     requests: 1,
-    failures: status === null || status >= 400 ? 1 : 0,
+    // A 404 is an answer (deleted video, channel without a feed), not a failure of the service
+    failures: status === null || (status >= 400 && status !== 404) ? 1 : 0,
     rate_limited: status === 429 ? 1 : 0,
   });
 };

@@ -58,7 +58,8 @@ const open_menu = () => {
             ...items,
           ]"
           :key="item.label"
-          class="group inline-flex min-w-0 items-center gap-1"
+          class="group min-w-0 items-center gap-1"
+          :class="index < items.length ? 'hidden sm:inline-flex' : 'inline-flex'"
         >
           <!-- <Icon v-if="item.icon" :name="item.icon" class="text-ui-text shrink-0" /> -->
           <NuxtLink

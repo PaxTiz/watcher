@@ -84,6 +84,10 @@ export default class SessionsService extends AbstractService {
         google: row.google_id,
         twitch: row.twitch_id,
       },
+      expired_integrations: {
+        google: !!row.google_invalid_at,
+        twitch: !!row.twitch_invalid_at,
+      },
       is_onboarded: row.is_onboarded,
       created_at: row.created_at,
       last_login_at: row.last_login_at,

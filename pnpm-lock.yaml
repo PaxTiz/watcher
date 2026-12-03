@@ -330,6 +330,9 @@ importers:
       kysely-ctl:
         specifier: ^0.22.0
         version: 0.22.0(kysely@0.29.9)(magicast@0.5.5)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
 
   packages/google:
     dependencies:

@@ -7,6 +7,8 @@ import { LazyPasskeyNameModal } from "#components";
 const { t } = useI18n();
 const { user } = useUserSession();
 const { add, loading, is_supported } = usePasskeys();
+const is_mounted = useMounted();
+const is_unsupported = computed(() => is_mounted.value && !is_supported.value);
 const { confirm_identity } = useReauthentication();
 const { dates } = useFormatter();
 const overlay = useWatcherOverlay();
@@ -125,7 +127,7 @@ const on_delete = async (passkey: PasskeyResource) => {
 
     <SettingsRow
       :title="t('passkeys.add.title')"
-      :description="t(is_supported ? 'passkeys.add.supported' : 'passkeys.add.unsupported')"
+      :description="t(is_unsupported ? 'passkeys.add.unsupported' : 'passkeys.add.supported')"
     >
       <WatcherButton
         :label="t('common.add')"

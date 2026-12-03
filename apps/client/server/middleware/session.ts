@@ -1,6 +1,7 @@
 import {
   createError,
   defineEventHandler,
+  getCookie,
   getRequestHeader,
   getRequestURL,
   useRuntimeConfig,
@@ -28,6 +29,10 @@ export default defineEventHandler(async (event) => {
       "Cross-origin request refused",
     );
     throw createError({ status: 403, message: "invalid_origin" });
+  }
+
+  if (!getCookie(event, "nuxt-auth-session")) {
+    return;
   }
 
   const { user, secure } = await getUserSession(event);

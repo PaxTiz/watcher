@@ -36,7 +36,7 @@ const page_csp = (nonce: string, images_origin: string) =>
     `script-src 'self' 'nonce-${nonce}' https://www.youtube.com;`,
     "style-src 'self' 'unsafe-inline';",
     `img-src 'self' data: blob: https://i.ytimg.com${images_origin};`,
-    "media-src 'self' blob:;",
+    "media-src 'self' blob: data:;",
     "worker-src 'self' blob:;",
     "connect-src 'self';",
     "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.twitch.tv;",

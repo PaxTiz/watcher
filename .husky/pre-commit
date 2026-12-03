@@ -1,4 +1,5 @@
 pnpm run lint
+pnpm --filter @watcher/database typecheck
 pnpm run format
 
 git update-index --again

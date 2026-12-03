@@ -30,6 +30,7 @@ export default defineNuxtModule({
       "@nuxtjs/i18n": {
         defaults: {
           defaultLocale: DEFAULT_LOCALE,
+          locales: LOCALES.map(({ code, language, name }) => ({ code, language, name })),
           strategy,
           detectBrowserLanguage: {
             useCookie: true,

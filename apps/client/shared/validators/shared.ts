@@ -4,12 +4,12 @@ export const booleanSchema = z.union([
   z.literal(true),
   z.pipe(
     z.literal("true"),
-    z.transform((_) => true),
+    z.transform(() => true),
   ),
   z.literal(false),
   z.pipe(
     z.literal("false"),
-    z.transform((_) => false),
+    z.transform(() => false),
   ),
 ]);
 

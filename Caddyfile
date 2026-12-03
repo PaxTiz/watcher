@@ -34,6 +34,22 @@ watcher.app {
 	@trailing_slash path_regexp trailing_slash ^(.+)/$
 	redir @trailing_slash {re.trailing_slash.1}{?query} 308
 
+	# Redirects `/` to the saved language, otherwise to the browser's one, before any HTML is sent
+	@saved_locale {
+		path /
+		header_regexp saved_locale Cookie (?:^|;\s*)watcher_locale=(fr|es)(?:;|$)
+	}
+	redir @saved_locale /{re.saved_locale.1}{?query} 302
+
+	@browser_locale {
+		path /
+		not header_regexp Cookie (?:^|;\s*)watcher_locale=
+		header_regexp browser_locale Accept-Language ^(fr|es)\b
+	}
+	redir @browser_locale /{re.browser_locale.1}{?query} 302
+
+	header / Vary "Accept-Language, Cookie"
+
 	file_server {
 		disable_canonical_uris
 	}
@@ -50,7 +66,7 @@ watcher.app {
 app.watcher.app {
 	encode zstd gzip
 
-	reverse_proxy localhost:3000
+	reverse_proxy 127.0.0.1:3000
 
 	header {
 		-Server

@@ -12,4 +12,8 @@ export default defineNuxtRouteMiddleware((to) => {
   if (!loggedIn.value || !user.value) {
     return navigateTo("/auth/login");
   }
+
+  if (to.path === "/onboarding" && user.value.is_onboarded) {
+    return navigateTo("/");
+  }
 });

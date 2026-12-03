@@ -185,6 +185,8 @@ export default {
   integrations: {
     linked: "Connected",
     unlinked: "Not connected",
+    expired: "Reconnection needed",
+    reconnect: "Reconnect",
     link: "Link",
     disconnect: {
       action: "Disconnect",

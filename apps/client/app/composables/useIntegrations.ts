@@ -44,6 +44,9 @@ export const useIntegrations = () => {
     return !!user.value.integrations[id];
   };
 
+  const is_expired = (id: Integration["id"]) =>
+    is_linked(id) && !!user.value?.expired_integrations?.[id];
+
   const on_link = async (integration: Integration) => {
     if (await confirm_identity()) {
       window.open(integration.linkUrl, "_self");
@@ -95,6 +98,7 @@ export const useIntegrations = () => {
     integration_data,
 
     is_linked,
+    is_expired,
     on_link,
     on_disconnect,
   };

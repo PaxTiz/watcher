@@ -55,6 +55,8 @@ export async function find_active_with_user({
       "sessions.last_seen_at",
       "google.service_id as google_id",
       "twitch.service_id as twitch_id",
+      "google.invalid_at as google_invalid_at",
+      "twitch.invalid_at as twitch_invalid_at",
     ])
     .where("sessions.id", "=", id)
     .where("sessions.expires_at", ">", sql<string>`CURRENT_TIMESTAMP`)

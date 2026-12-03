@@ -3,7 +3,7 @@ import { to_websub_topic } from "@watcher/integration-google";
 import { createError, defineEventHandler, getQuery } from "nuxt/server";
 
 import { useLogger } from "#framework";
-import { websub_enabled } from "#server/utils/websub";
+import { valid_websub_token, websub_enabled } from "#server/utils/websub";
 
 const logger = () => useLogger("api.websub.youtube");
 
@@ -13,7 +13,12 @@ export default defineEventHandler(async (event) => {
   const mode = String(query["hub.mode"] ?? "");
   const challenge = String(query["hub.challenge"] ?? "");
 
-  if (!websub_enabled() || !channel_id || query["hub.topic"] !== to_websub_topic(channel_id)) {
+  if (
+    !websub_enabled() ||
+    !channel_id ||
+    !valid_websub_token(channel_id, query.token) ||
+    query["hub.topic"] !== to_websub_topic(channel_id)
+  ) {
     throw createError({ statusCode: 404 });
   }
 
@@ -39,7 +44,11 @@ export default defineEventHandler(async (event) => {
     }
 
     logger().debug({ channel_id, lease_seconds }, "WebSub subscription confirmed");
-  } else if (mode !== "unsubscribe") {
+  } else if (mode === "unsubscribe") {
+    // Watcher never unsubscribes: the hub only ends a subscription when its lease expires
+    logger().warn({ channel_id }, "WebSub unsubscription refused");
+    throw createError({ statusCode: 404 });
+  } else {
     throw createError({ statusCode: 400 });
   }
 

@@ -231,7 +231,7 @@ export async function find_adjacent({
             .selectFrom("hidden_users_videos")
             .select([eb.lit(1).as("expect_not_exists")])
             .where("hidden_users_videos.user_id", "=", user_id)
-            .where("hidden_users_videos.video_id", "=", (ib) => eb.ref("videos.id")),
+            .whereRef("hidden_users_videos.video_id", "=", "videos.id"),
         ),
       ),
     )
