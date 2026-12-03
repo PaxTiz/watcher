@@ -28,6 +28,13 @@
 }
 
 watcher.app {
+  log {
+    output file /var/log/caddy/watcher.app.log {
+      roll_interval 24h
+      roll_keep 4
+    }
+  }
+
 	root * /applications/deployments/watcher_landing_page
 	encode zstd gzip
 
@@ -49,6 +56,11 @@ watcher.app {
 	redir @browser_locale /{re.browser_locale.1}{?query} 302
 
 	header / Vary "Accept-Language, Cookie"
+
+  @assets path *.js *.css *.woff2
+  header @assets {
+    Cache-Control "max-age=31536000"
+  }
 
 	file_server {
 		disable_canonical_uris
