@@ -33,7 +33,7 @@ const get_twitch_master_playlist = defineCachedFunction(
 
     const playlist = await useTwitch().videos.get_master_playlist(
       video_id,
-      useRuntimeConfig().oauth.twitch.playerClientId,
+      useRuntimeConfig().twitch.playerClientId,
     );
 
     if (!playlist) {

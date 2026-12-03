@@ -6,46 +6,35 @@ packages:
 
 catalog:
   husky: ^9.1.7
-  oxfmt: ^0.48.0
-  oxlint: ^1.88.0
-  oxlint-tsgolint: ^0.22.1
-  "@oxlint/plugins": ^1.88.0
+  oxfmt: ^0.81.0
+  oxlint: ^1.96.0
+  oxlint-tsgolint: ^7.0.2009
+  "@oxlint/plugins": ^1.96.0
   typescript: ^6.0.3
   date-fns: ^4.4.0
   iso8601-duration: ^2.2.0
   zod: ^4.6.7
   ofetch: ^1.5.1
   "@rgrove/parse-xml": ^5.2.0
-  "@iconify-json/lucide": ^1.2.145
-  "@iconify-json/circle-flags": ^1.2.12
-  reka-ui: ^2.11.0
-  nuxt: ^4.6.3
-  "@nuxt/fonts": ^0.14.0
-  "@nuxt/icon": ^2.3.1
-  "@nuxtjs/color-mode": ^4.0.1
-  "@nuxtjs/i18n": ^10.6.0
-  "@nuxtjs/seo": ^5.3.16
-  vue: ^3.5.44
-  vue-router: ^5.4.0
-  vue-tsc: ^3.3.13
-  vue-component-type-helpers: ^3.3.13
-  "@vueuse/core": ^14.4.0
-  "@vueuse/nuxt": ^14.4.0
-  tailwindcss: ^4.3.3
-  "@tailwindcss/vite": ^4.3.3
+  "@iconify-json/lucide": ^1.2.163
+  "@iconify-json/circle-flags": ^1.2.15
+  reka-ui: ^2.12.0
+  nuxt: ^4.7.1
+  "@nuxt/devtools": ^4.3.0
+  "@nuxt/fonts": ^1.2.2
+  "@nuxt/icon": ^2.6.4
+  "@nuxtjs/color-mode": ^4.1.0
+  "@nuxtjs/i18n": ^10.7.0
+  "@nuxtjs/seo": ^6.1.0
+  vue: ^3.5.46
+  vue-router: ^5.6.1
+  vue-tsc: ^3.3.14
+  vue-component-type-helpers: ^3.3.14
+  "@vueuse/core": ^15.1.0
+  "@vueuse/nuxt": ^15.1.0
+  tailwindcss: ^4.3.5
+  "@tailwindcss/vite": ^4.3.5
 
 allowBuilds:
-  "@parcel/watcher": true
-  core-js: true
   esbuild: true
   sharp: true
-  vue-demi: true
-
-overrides:
-  sharp: ^0.35.5
-  node-forge: ^1.4.2
-
-minimumReleaseAgeExclude:
-  - "@nuxt/image@2.2.1"
-  - ipx@4.1.0
-  - nuxt-auth-utils@0.6.0

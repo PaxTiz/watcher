@@ -11,11 +11,11 @@
   },
   "dependencies": {
     "@watcher/common": "workspace:",
-    "kysely": "^0.29.6",
+    "kysely": "^0.29.9",
     "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
-    "kysely-ctl": "^0.21.0"
+    "kysely-ctl": "^0.22.0"
   }
 }

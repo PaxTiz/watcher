@@ -1,5 +1,7 @@
 import { createRequire } from "node:module";
 
+import { z } from "zod";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
@@ -37,6 +39,7 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@vueuse/nuxt",
     "nuxt-auth-utils",
+    "nuxt-skew-protection",
     "@watcher/i18n",
     "@watcher/ui",
   ],
@@ -49,6 +52,10 @@ export default defineNuxtConfig({
 
   auth: {
     webAuthn: true,
+  },
+
+  skewProtection: {
+    updateStrategy: "sse",
   },
 
   vite: {
@@ -80,10 +87,6 @@ export default defineNuxtConfig({
     // `#framework/auth` for nuxt-auth-utils, `#server/...`): nothing is injected implicitly
     imports: {
       autoImport: false,
-
-      // Only reachable through `#imports`: `@nuxtjs/i18n` (10.6.0) still imports it from there in
-      // its shared runtime, and Nitro no longer provides it with `nitroAutoImports: false`
-      imports: [{ name: "useRuntimeConfig", from: "nitropack/runtime" }],
     },
 
     // Loaded by name in a pino worker: the bundler can't see it
@@ -113,46 +116,48 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      environment: "local", // 'local' | 'production'
+      environment: z.enum(["local", "production"]).default("local"),
     },
 
-    siteUrl: "",
+    siteUrl: z.string().default(""),
 
-    logLevel: "", // 'trace' | 'debug' | 'info' | 'warn' | 'error' (empty: `debug` locally, `info` otherwise)
+    logLevel: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).optional(),
 
     images: {
-      driver: "filesystem", // 'filesystem' | 's3'
+      driver: z.enum(["filesystem", "s3"]).default("filesystem"),
 
       // Public URL of the bucket, for the `s3` driver (e.g. `https://<bucket>.s3.fr-par.scw.cloud`)
-      publicUrl: "",
+      publicUrl: z.string().default(""),
 
       s3: {
-        endpoint: "", // e.g. `https://s3.fr-par.scw.cloud`
-        region: "",
-        bucket: "",
-        accessKeyId: "",
-        secretAccessKey: "",
-        forcePathStyle: false, // `<endpoint>/<bucket>` instead of `<bucket>.<endpoint>`
-        storageClass: "", // e.g. `ONEZONE_IA` for Scaleway One Zone (empty: the default of the provider)
+        endpoint: z.string().default(""), // e.g. `https://s3.fr-par.scw.cloud`
+        region: z.string().default(""),
+        bucket: z.string().default(""),
+        accessKeyId: z.string().default(""),
+        secretAccessKey: z.string().default(""),
+        forcePathStyle: z.boolean().default(false), // `<endpoint>/<bucket>` instead of `<bucket>.<endpoint>`
+        storageClass: z.string().default(""), // e.g. `ONEZONE_IA` for Scaleway One Zone (empty: the default of the provider)
       },
     },
 
     encryption: {
       credentials: {
-        access_token: "",
-        refresh_token: "",
+        access_token: z.string(),
+        refresh_token: z.string(),
       },
     },
 
     google: {
-      apiKey: "",
-      websubSecret: "", // empty: no WebSub, the feeds are only polled
+      apiKey: z.string(),
+      websubSecret: z.string().default(""), // empty: no WebSub, the feeds are only polled
     },
 
     twitch: {
-      eventsubSecret: "", // empty: no EventSub, the lives are only polled
+      playerClientId: z.string(),
+      eventsubSecret: z.string().default(""), // empty: no EventSub, the lives are only polled
     },
 
+    // Typed and completed by `nuxt-auth-utils` (empty strings by default): checked where used
     oauth: {
       google: {
         clientId: "",
@@ -160,7 +165,6 @@ export default defineNuxtConfig({
       },
 
       twitch: {
-        playerClientId: "",
         clientId: "",
         clientSecret: "",
       },

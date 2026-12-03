@@ -12,7 +12,7 @@
   "dependencies": {
     "@nuxtjs/color-mode": "catalog:",
     "@nuxtjs/seo": "catalog:",
-    "@takumi-rs/core": "^2.16.2",
+    "@takumi-rs/core": "^2.22.1",
     "@watcher/common": "workspace:^",
     "@watcher/i18n": "workspace:^",
     "@watcher/ui": "workspace:^",
@@ -23,6 +23,7 @@
   "devDependencies": {
     "@iconify-json/circle-flags": "catalog:",
     "@iconify-json/lucide": "catalog:",
+    "@nuxt/devtools": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vue-tsc": "catalog:"

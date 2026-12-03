@@ -4,8 +4,6 @@ import { useEvent } from "nitropack/runtime";
 import { useRuntimeConfig } from "nuxt/server";
 import pino from "pino";
 
-const LOG_LEVELS = ["trace", "debug", "info", "warn", "error", "fatal"] as const;
-
 const REDACTED_KEYS = [
   "access_token",
   "refresh_token",
@@ -86,9 +84,9 @@ const _fileTransporter = () =>
     targets: [_fileTarget("error"), _fileTarget("info"), _fileTarget("debug")],
   });
 
-const _level = (configured: string, environment: string): pino.Level => {
-  if ((LOG_LEVELS as ReadonlyArray<string>).includes(configured)) {
-    return configured as pino.Level;
+const _level = (configured: pino.Level | undefined, environment: string): pino.Level => {
+  if (configured) {
+    return configured;
   }
 
   return environment === "local" ? "debug" : "info";

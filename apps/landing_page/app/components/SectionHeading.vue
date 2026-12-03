@@ -11,8 +11,7 @@ const { size = "lg" } = defineProps<{
 <template>
   <div class="flex max-w-[760px] flex-col gap-4">
     <span class="text-ui-text-muted text-[13px] font-semibold tracking-[0.04em]">
-      <span class="text-alt-text">{{ number }}</span
-      >&nbsp;&nbsp;{{ label }}
+      <span class="text-alt-text">{{ number }}</span>&nbsp;&nbsp;{{ label }}
     </span>
     <h2
       :id="id"

@@ -380,7 +380,7 @@ src/
 
 **Appels sortants.** Tous les appels HTTP sortants étalent `request_options()` de `@watcher/common` : timeout 10 s, 3 nouvelles tentatives avec backoff exponentiel sur les erreurs transitoires (408, 429, 5xx, timeouts). Les appels qui ne doivent jamais être rejoués (refresh de token) passent `{ retry: 0 }`.
 
-Spécificités Twitch : la lecture d'une VOD passe par l'API **GQL** du lecteur Twitch (`NUXT_OAUTH_TWITCH_PLAYER_CLIENT_ID`) pour reconstruire la master playlist HLS (voir §11).
+Spécificités Twitch : la lecture d'une VOD passe par l'API **GQL** du lecteur Twitch (`NUXT_TWITCH_PLAYER_CLIENT_ID`) pour reconstruire la master playlist HLS (voir §11).
 
 ## 9. Synchronisation
 

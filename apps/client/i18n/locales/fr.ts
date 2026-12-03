@@ -29,6 +29,11 @@ export default {
     logout: "Me déconnecter",
   },
 
+  app_update: {
+    available: "Une nouvelle version de Watcher est disponible",
+    reload: "Recharger",
+  },
+
   sync: {
     action: "Synchroniser",
     running: "Synchronisation en cours…",

@@ -9,6 +9,10 @@ import "vue-sonner/style.css";
 
   <WatcherOverlays />
 
+  <ClientOnly>
+    <AppUpdateNotice />
+  </ClientOnly>
+
   <NuxtLoadingIndicator />
 
   <NuxtLayout />

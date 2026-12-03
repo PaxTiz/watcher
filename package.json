@@ -9,7 +9,7 @@
   "dependencies": {
     "date-fns": "catalog:",
     "iso8601-duration": "catalog:",
-    "nuxt": "^4.6.3",
+    "nuxt": "^4.7.1",
     "ofetch": "catalog:",
     "zod": "catalog:"
   },
