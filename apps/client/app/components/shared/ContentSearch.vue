@@ -192,8 +192,8 @@ const chipUi = (active: boolean) => ({
     manual-filter
     :placeholder="t('search.placeholder')"
     :title="t('search.title')"
-    @select="(item) => emit('select', item.data)"
-    @close="(item) => emit('close', item?.data)"
+    @select="(item) => emit('select', item.data as SearchResult)"
+    @close="(item) => emit('close', item?.data as SearchResult | undefined)"
   >
     <template #filters>
       <div
@@ -284,7 +284,7 @@ const chipUi = (active: boolean) => ({
       </div>
     </template>
 
-    <template #item="{ item }">
+    <template #item="{ item }: { item: CommandItem<SearchResult> }">
       <template v-if="item.data.kind === 'channel'">
         <div class="flex w-32 shrink-0 justify-center max-sm:w-24">
           <img

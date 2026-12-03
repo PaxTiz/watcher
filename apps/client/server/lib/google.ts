@@ -22,10 +22,16 @@ export const forget_google_tokens = (service_id: string) => storage.removeItem(t
 export const useGoogle = () => {
   if (!_client) {
     const config = useRuntimeConfig();
+    const { clientId, clientSecret } = config.oauth.google;
+    if (!clientId || !clientSecret) {
+      throw new Error(
+        "NUXT_OAUTH_GOOGLE_CLIENT_ID and NUXT_OAUTH_GOOGLE_CLIENT_SECRET are required",
+      );
+    }
 
     _client = createClient({
-      client_id: config.oauth.google.clientId,
-      client_secret: config.oauth.google.clientSecret,
+      client_id: clientId,
+      client_secret: clientSecret,
       api_key: config.google.apiKey,
 
       onRequest: async (service_id) => {

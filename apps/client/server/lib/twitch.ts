@@ -22,10 +22,16 @@ export const forget_twitch_tokens = (service_id: string) => storage.removeItem(t
 export const useTwitch = () => {
   if (!_client) {
     const config = useRuntimeConfig();
+    const { clientId, clientSecret } = config.oauth.twitch;
+    if (!clientId || !clientSecret) {
+      throw new Error(
+        "NUXT_OAUTH_TWITCH_CLIENT_ID and NUXT_OAUTH_TWITCH_CLIENT_SECRET are required",
+      );
+    }
 
     _client = createClient({
-      client_id: config.oauth.twitch.clientId,
-      client_secret: config.oauth.twitch.clientSecret,
+      client_id: clientId,
+      client_secret: clientSecret,
 
       onRequest: async (service_id) => {
         const key = to_key(service_id);
