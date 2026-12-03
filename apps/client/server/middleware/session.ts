@@ -1,4 +1,10 @@
-import { defineEventHandler } from "nuxt/server";
+import {
+  createError,
+  defineEventHandler,
+  getRequestHeader,
+  getRequestURL,
+  useRuntimeConfig,
+} from "nuxt/server";
 
 import { useLogger } from "#framework";
 import { clearUserSession, getUserSession } from "#framework/auth";
@@ -10,6 +16,18 @@ export default defineEventHandler(async (event) => {
   const { pathname } = event.url;
   if (!pathname.startsWith("/api/") || pathname.startsWith("/api/_nuxt_icon")) {
     return;
+  }
+
+  const origin = getRequestHeader(event, "origin");
+  const { siteUrl } = useRuntimeConfig();
+  const expected_origin = siteUrl ? new URL(siteUrl).origin : getRequestURL(event).origin;
+
+  if (origin && origin !== expected_origin) {
+    useLogger("server.middleware.session").warn(
+      { origin, expected: expected_origin, pathname },
+      "Cross-origin request refused",
+    );
+    throw createError({ status: 403, message: "invalid_origin" });
   }
 
   const { user, secure } = await getUserSession(event);
