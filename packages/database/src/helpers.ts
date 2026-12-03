@@ -1,5 +1,5 @@
 import { NotFoundError } from "@watcher/common";
-import type { ExpressionBuilder } from "kysely";
+import { type ColumnDefinitionBuilder, type ExpressionBuilder, sql } from "kysely";
 
 import type { SubscriptionIdentifier } from "../types/subscriptions";
 import {
@@ -10,6 +10,10 @@ import {
 } from "./database";
 
 export const escape_like = (value: string) => value.replace(/[\\%_]/g, "\\$&");
+
+export const defaultUUIDV7 = (c: ColumnDefinitionBuilder) => {
+  return c.defaultTo(sql`UUIDV7()`);
+};
 
 export async function withTransaction<T>(
   callback: (tx: TransactionHandle) => Promise<T>,
