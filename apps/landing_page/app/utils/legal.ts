@@ -15,6 +15,7 @@ export type LegalDocument = {
 export type LegalContent = {
   privacy: LegalDocument;
   terms: LegalDocument;
+  legal_notice: LegalDocument;
 };
 
 // TODO: fill in before publishing
@@ -23,10 +24,11 @@ export const LEGAL_INFO = {
   status: "[Statut : particulier, micro-entreprise, société…]",
   address: "[Adresse postale]",
   siret: "[SIRET, si applicable]",
+  phone: "[Téléphone]",
   email: "[email@contact]",
-  host: "[Nom de l'hébergeur]",
-  host_address: "[Adresse de l'hébergeur]",
-  updated_at: "2026-11-26",
+  host: "SCALEWAY",
+  host_address: "8, rue de la Ville-l’Évêque, 75008 Paris, France",
+  updated_at: "2026-12-03",
 };
 
 export type LegalInfo = typeof LEGAL_INFO;

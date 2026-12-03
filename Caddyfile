@@ -1,0 +1,59 @@
+(watcher_security_headers) {
+	header {
+		# Force HTTPS
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+		# Prevent browser content type sniffing
+		X-Content-Type-Options "nosniff"
+
+		# Prevent clickjacking
+		X-Frame-Options "DENY"
+
+		# Prevent URL leaking for external redirections
+		Referrer-Policy "strict-origin-when-cross-origin"
+
+		# Don't enable useless browser features
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=()"
+
+		# Isolate the browsing context from cross-origin windows
+		Cross-Origin-Opener-Policy "same-origin"
+
+		# Don't allow other apps to load ressources
+		Cross-Origin-Resource-Policy "same-origin"
+
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"
+
+		-Server
+	}
+}
+
+watcher.app {
+	root * /applications/deployments/watcher_landing_page
+	encode zstd gzip
+
+	@trailing_slash path_regexp trailing_slash ^(.+)/$
+	redir @trailing_slash {re.trailing_slash.1}{?query} 308
+
+	file_server {
+		disable_canonical_uris
+	}
+
+	import watcher_security_headers
+
+	handle_errors {
+		import watcher_security_headers
+		rewrite * /404.html
+		file_server
+	}
+}
+
+app.watcher.app {
+	encode zstd gzip
+
+	reverse_proxy localhost:3000
+
+	header {
+		-Server
+		-X-Powered-By
+	}
+}

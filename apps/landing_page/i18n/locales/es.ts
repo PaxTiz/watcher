@@ -272,6 +272,7 @@ export default {
       "© 2026 Watcher. Sin afiliación con Twitch Interactive ni YouTube LLC. Los creadores y vídeos mostrados son ejemplos ficticios.",
     privacy: "Privacidad",
     terms: "Condiciones",
+    legal_notice: "Aviso legal",
     contact: "Contacto",
   },
 };

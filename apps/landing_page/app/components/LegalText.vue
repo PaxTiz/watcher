@@ -22,9 +22,12 @@ const LINK = "text-alt-text font-medium underline underline-offset-2";
         :rel="part.href.startsWith('http') ? 'noopener noreferrer' : undefined"
         >{{ part.text }}</a
       >
-      <NuxtLinkLocale v-else :to="part.href as 'privacy' | 'terms'" :class="LINK">{{
-        part.text
-      }}</NuxtLinkLocale>
+      <NuxtLinkLocale
+        v-else
+        :to="part.href as 'privacy' | 'terms' | 'legal-notice'"
+        :class="LINK"
+        >{{ part.text }}</NuxtLinkLocale
+      >
     </template>
     <template v-else>{{ part.text }}</template>
   </template>

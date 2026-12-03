@@ -1,3 +1,6 @@
+import { dirname } from "node:path";
+
+import { IconUsageScanner } from "@nuxt/icon/utils";
 import tailwindcss from "@tailwindcss/vite";
 import {
   addComponentsDir,
@@ -73,6 +76,19 @@ export default defineNuxtModule<ModuleOptions>({
     });
 
     nuxt.options.css.unshift(entry.dst);
+
+    // @nuxt/icon only scans the app's own files, and skips `.ts` ones
+    const icons_scanner = new IconUsageScanner({ globInclude: ["**/*.{vue,ts}"] });
+    const package_icons = icons_scanner.scanFiles([
+      resolver.resolve("./runtime"),
+      dirname(await resolvePath("@watcher/i18n")),
+    ]);
+
+    nuxt.hook("icon:clientBundleIcons", async (icons) => {
+      for (const icon of await package_icons) {
+        icons.add(icon);
+      }
+    });
 
     addTypeTemplate({
       filename: "types/watcher-ui.d.ts",

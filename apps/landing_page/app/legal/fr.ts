@@ -125,7 +125,7 @@ export default (info: LegalInfo): LegalContent => ({
 
   terms: {
     title: "Conditions d'utilisation",
-    description: "Les règles d'utilisation de Watcher et les mentions légales du site.",
+    description: "Les règles d'utilisation de Watcher.",
     intro:
       "Ces conditions encadrent l'utilisation de Watcher, l'app et ce site. En créant un compte, vous les acceptez. Elles sont écrites pour être lues : si quelque chose n'est pas clair, écrivez-nous.",
     sections: [
@@ -188,15 +188,47 @@ export default (info: LegalInfo): LegalContent => ({
           "Ces conditions existent en plusieurs langues ; en cas de différence, la version française fait foi.",
         ],
       },
+    ],
+  },
+
+  legal_notice: {
+    title: "Mentions légales",
+    description: "L'éditeur, l'hébergeur et les informations légales du site Watcher.",
+    intro:
+      "Les informations sur l'éditeur et l'hébergement de Watcher, l'app et ce site, prévues par la loi pour la confiance dans l'économie numérique (LCEN).",
+    sections: [
       {
-        title: "Mentions légales",
+        title: "Éditeur",
         blocks: [
           [
-            `Éditeur : ${info.publisher}, ${info.status}, ${info.address}. ${info.siret}.`,
-            `Directeur de la publication : ${info.publisher}.`,
-            `Contact : [${info.email}](mailto:${info.email}).`,
-            `Hébergeur : ${info.host}, ${info.host_address}.`,
+            `${info.publisher}, ${info.status}.`,
+            `Adresse : ${info.address}.`,
+            `SIRET : ${info.siret}.`,
+            `Téléphone : ${info.phone}.`,
+            `Email : [${info.email}](mailto:${info.email}).`,
           ],
+        ],
+      },
+      {
+        title: "Directeur de la publication",
+        blocks: [`${info.publisher}.`],
+      },
+      {
+        title: "Hébergement",
+        blocks: [[`${info.host}.`, `Adresse : ${info.host_address}.`]],
+      },
+      {
+        title: "Propriété intellectuelle",
+        blocks: [
+          "Le nom Watcher, son logo, ainsi que le design et les textes de l'app et de ce site appartiennent à l'éditeur. Leur reproduction sans autorisation est interdite.",
+          "Les vidéos, miniatures et noms de chaînes affichés dans l'app appartiennent à leurs créateurs. Sur ce site, les créateurs et vidéos présentés sont des exemples fictifs.",
+          "Watcher n'est ni affilié à, ni approuvé par Twitch Interactive ou YouTube LLC. YouTube et Twitch sont des marques de leurs propriétaires respectifs.",
+        ],
+      },
+      {
+        title: "Données personnelles",
+        blocks: [
+          "La façon dont Watcher traite vos données est décrite dans la [politique de confidentialité](privacy), et les règles d'utilisation du service dans les [conditions d'utilisation](terms).",
         ],
       },
     ],

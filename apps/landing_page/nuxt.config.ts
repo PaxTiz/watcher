@@ -18,6 +18,12 @@ export default defineNuxtConfig({
     css: ["~/assets/css/app.css"],
   },
 
+  icon: {
+    clientBundle: {
+      scan: true,
+    },
+  },
+
   app: {
     head: {
       titleTemplate: "%s - Watcher",

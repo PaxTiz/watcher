@@ -124,7 +124,7 @@ export default (info: LegalInfo): LegalContent => ({
 
   terms: {
     title: "Terms of use",
-    description: "The rules for using Watcher and the site's legal notice.",
+    description: "The rules for using Watcher.",
     intro:
       "These terms govern the use of Watcher, the app and this site. By creating an account, you accept them. They are written to be read: if something is unclear, write to us.",
     sections: [
@@ -185,15 +185,47 @@ export default (info: LegalInfo): LegalContent => ({
           "These terms exist in several languages; in case of discrepancy, the French version prevails.",
         ],
       },
+    ],
+  },
+
+  legal_notice: {
+    title: "Legal notice",
+    description: "The publisher, the host and the legal information of the Watcher site.",
+    intro:
+      "Information about the publisher and the hosting of Watcher, the app and this site, as required by French law (LCEN).",
+    sections: [
       {
-        title: "Legal notice",
+        title: "Publisher",
         blocks: [
           [
-            `Publisher: ${info.publisher}, ${info.status}, ${info.address}. ${info.siret}.`,
-            `Publication director: ${info.publisher}.`,
-            `Contact: [${info.email}](mailto:${info.email}).`,
-            `Host: ${info.host}, ${info.host_address}.`,
+            `${info.publisher}, ${info.status}.`,
+            `Address: ${info.address}.`,
+            `SIRET: ${info.siret}.`,
+            `Phone: ${info.phone}.`,
+            `Email: [${info.email}](mailto:${info.email}).`,
           ],
+        ],
+      },
+      {
+        title: "Publication director",
+        blocks: [`${info.publisher}.`],
+      },
+      {
+        title: "Hosting",
+        blocks: [[`${info.host}.`, `Address: ${info.host_address}.`]],
+      },
+      {
+        title: "Intellectual property",
+        blocks: [
+          "The Watcher name, its logo, and the design and texts of the app and this site belong to the publisher. Reproducing them without permission is prohibited.",
+          "The videos, thumbnails and channel names shown in the app belong to their creators. On this site, the creators and videos shown are fictional examples.",
+          "Watcher is neither affiliated with nor endorsed by Twitch Interactive or YouTube LLC. YouTube and Twitch are trademarks of their respective owners.",
+        ],
+      },
+      {
+        title: "Personal data",
+        blocks: [
+          "How Watcher processes your data is described in the [privacy policy](privacy), and the rules for using the service in the [terms of use](terms).",
         ],
       },
     ],
