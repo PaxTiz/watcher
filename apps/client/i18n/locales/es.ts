@@ -148,8 +148,6 @@ export default {
 
   dashboard: {
     description: "Descubre las últimas novedades de tus creadores favoritos.",
-    greeting: "Hola {name}",
-    synced_ago: "Sincronizado {ago}",
     resume: "Seguir viendo",
     resume_action: "Reanudar",
     mark_as_watched: "Marcar como visto",
@@ -221,7 +219,6 @@ export default {
       description: "Tus suscripciones de YouTube y Twitch se obtienen de estas cuentas.",
     },
     interface: "Interfaz",
-    account: "Cuenta",
     danger: "Zona de peligro",
     delete_account: {
       title: "Eliminar mi cuenta",

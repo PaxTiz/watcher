@@ -13,4 +13,13 @@ export default defineConfig({
   },
   globals: {},
   ignorePatterns: [],
+  overrides: [
+    {
+      files: ["apps/client/**"],
+      jsPlugins: ["./apps/client/shared/utils/oxlint_import_alias.js"],
+      rules: {
+        "nuxt-imports/import-alias": "error",
+      },
+    },
+  ],
 });

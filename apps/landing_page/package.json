@@ -12,7 +12,6 @@
   "dependencies": {
     "@nuxtjs/color-mode": "catalog:",
     "@nuxtjs/seo": "catalog:",
-    "@takumi-rs/core": "^2.22.1",
     "@watcher/common": "workspace:^",
     "@watcher/i18n": "workspace:^",
     "@watcher/ui": "workspace:^",

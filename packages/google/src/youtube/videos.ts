@@ -3,21 +3,10 @@ import { ofetch } from "ofetch";
 
 import type { GoogleClient } from "../internal/client";
 import { GoogleService } from "../internal/service";
-import { to_playlist_id } from "./playlist_items";
 
 export class YoutubeVideosService extends GoogleService {
   constructor(client: GoogleClient) {
     super(client);
-  }
-
-  async get_latests(data: { channel_id: string }) {
-    const playlist_videos = await this.client.youtube.playlist_items.list({
-      playlist_id: to_playlist_id(data.channel_id, "uploads"),
-    });
-
-    const video_ids = playlist_videos.map((v) => v.contentDetails.videoId);
-
-    return await this.get_by_ids({ video_ids });
   }
 
   async get_by_ids(data: { video_ids: Array<string> }) {

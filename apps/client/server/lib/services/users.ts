@@ -1,4 +1,4 @@
-import { type CredentialsType, ForbiddenError, type UserResource } from "@watcher/common";
+import { ForbiddenError, type UserResource } from "@watcher/common";
 import { credentials, repositoryTypes, users } from "@watcher/database";
 
 import type { User } from "#auth-utils";
@@ -6,22 +6,6 @@ import { AbstractService, useLogger } from "#framework";
 import { services } from "#framework/server";
 
 export default class UsersService extends AbstractService {
-  async find_by_service_id({
-    type,
-    id,
-  }: {
-    type: CredentialsType;
-    id: string;
-  }): Promise<UserResource | null> {
-    const user = await users.find_by_credential({ service: type, service_id: id });
-
-    if (!user) {
-      return null;
-    }
-
-    return this.find_by_id(user.id);
-  }
-
   async find_by_id(id: string): Promise<UserResource | null> {
     const user = await users.find_by_id({ id });
 
@@ -50,18 +34,6 @@ export default class UsersService extends AbstractService {
     useLogger("services.users").info({ created_user_id: user.id }, "User created");
 
     return (await this.find_by_id(user.id))!;
-  }
-
-  async update(id: string, data: repositoryTypes.users.UpdateData) {
-    await users.update({ id, data });
-    await services.sessions.forget_user(id);
-
-    useLogger("services.users").debug(
-      { updated_user_id: id, fields: Object.keys(data) },
-      "User updated",
-    );
-
-    return (await this.find_by_id(id))!;
   }
 
   async delete(id: string) {

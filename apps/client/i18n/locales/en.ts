@@ -144,8 +144,6 @@ export default {
 
   dashboard: {
     description: "Discover the latest releases from your favorite creators.",
-    greeting: "Hi {name}",
-    synced_ago: "Synced {ago}",
     resume: "Continue watching",
     resume_action: "Resume",
     mark_as_watched: "Mark as watched",
@@ -215,7 +213,6 @@ export default {
       description: "Your YouTube and Twitch subscriptions are fetched from these accounts.",
     },
     interface: "Interface",
-    account: "Account",
     danger: "Danger zone",
     delete_account: {
       title: "Delete my account",

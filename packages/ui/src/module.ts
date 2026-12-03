@@ -1,5 +1,6 @@
 import { dirname } from "node:path";
 
+import type {} from "@nuxt/icon";
 import { IconUsageScanner } from "@nuxt/icon/utils";
 import tailwindcss from "@tailwindcss/vite";
 import {

@@ -5,7 +5,6 @@ import type { GoogleClient } from "../internal/client";
 import { GoogleService } from "../internal/service";
 
 const playlist_prefixes = {
-  uploads: "UU",
   videos: "UULF",
   lives: "UULV",
 } as const;

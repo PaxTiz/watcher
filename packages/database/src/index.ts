@@ -1,11 +1,6 @@
-export type {
-  DatabaseSchema,
-  DatabaseSchemaInsert,
-  DatabaseSchemaUpdate,
-  TransactionHandle,
-} from "./database";
+export type { DatabaseSchema } from "./database";
 
-export { withTransaction, findOrFail, expectNotExists } from "./helpers";
+export { withTransaction, findOrFail } from "./helpers";
 
 export * as repositoryTypes from "../types/index";
 

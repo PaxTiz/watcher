@@ -1,9 +1,5 @@
 import { z } from "zod/mini";
 
-export const randomId = (size = 16) => {
-  return crypto.getRandomValues(new Uint32Array(size / 8)).join("");
-};
-
 export const is_uuid = (value: string) => {
   return z.uuidv7().safeParse(value).success;
 };
@@ -68,21 +64,6 @@ export const async_pool = async <T>(
   const limit = create_limiter(count);
 
   await Promise.allSettled(items.map((item) => limit(() => callback(item))));
-};
-
-export const with_retry = async <T>(
-  fn: () => Promise<T>,
-  retries = 3,
-  base_delay_ms = 1000,
-): Promise<T> => {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await fn();
-    } catch (error) {
-      if (attempt >= retries) throw error;
-      await sleep(base_delay_ms * 2 ** attempt);
-    }
-  }
 };
 
 export const chunk = <T>(items: Array<T>, size: number) =>

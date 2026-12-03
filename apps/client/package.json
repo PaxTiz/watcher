@@ -25,7 +25,6 @@
     "@watcher/integration-twitch": "workspace:^",
     "@watcher/ui": "workspace:^",
     "date-fns": "catalog:",
-    "ipx": "^4.1.0",
     "iso8601-duration": "catalog:",
     "lru-cache": "^11.5.4",
     "nuxt": "^4.7.1",

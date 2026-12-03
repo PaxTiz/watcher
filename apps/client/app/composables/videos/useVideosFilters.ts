@@ -12,11 +12,6 @@ export type VideoFilterType =
   | "with_watched"
   | "with_hidden"
   | "query";
-export type VideoFilterEmit = {
-  type: VideoFilterType;
-  value: VideosValidators["list"]["query"][VideoFilterType];
-};
-
 const stringify_filters = (
   filters: VideoFilters,
   ignored_properties?: Array<VideoFilterTypeInclusive>,
