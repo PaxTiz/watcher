@@ -14,6 +14,7 @@ import type { User } from "#auth-utils";
 import { AbstractService, useLogger } from "#framework";
 import { services } from "#framework/server";
 import { useTwitch } from "#server/lib/twitch";
+import { record_usage } from "#server/lib/usage_stats";
 import { public_image_url, sync_image } from "#server/utils/images";
 import { video_thumbnail_path } from "#server/utils/sync_images";
 import type { VideosValidators } from "#shared/validators/videos";
@@ -24,6 +25,8 @@ type VideosFilters = repositoryTypes.videos.FindAllForUserFilters;
 const MASTER_PLAYLIST_CACHE_TTL = 60 * 5; // 5 minutes, in seconds
 
 const CHECK_ON_OPEN_AFTER = 24 * 60 * 60 * 1000;
+
+const MAX_WATCHED_SECONDS_PER_SAVE = 90;
 
 const logger = () => useLogger("services.videos");
 
@@ -107,6 +110,8 @@ export default class VideosService extends AbstractService {
   ): Promise<{ service: SubscriptionType; url: string | null }> {
     const video = await this.find_source_or_fail(user, id, true);
 
+    record_usage(`playback.started.${video.service}`);
+
     if (video.service === "twitch") {
       return {
         service: "twitch",
@@ -185,14 +190,22 @@ export default class VideosService extends AbstractService {
   }
 
   async update_progress(user: User, id: string, position: number) {
-    const { duration } = await this.find_source_or_fail(user, id);
+    const { duration, service } = await this.find_source_or_fail(user, id);
+    const previous = await videos.find_progression({ user_id: user.id, video_id: id });
+    const saved = position > duration * 0.9 ? duration : Math.round(position);
 
-    await videos.upsert_progression({
-      user_id: user.id,
-      video_id: id,
-      position: position > duration * 0.9 ? duration : Math.round(position),
-      duration,
-    });
+    await videos.upsert_progression({ user_id: user.id, video_id: id, position: saved, duration });
+
+    if (previous === null || previous < duration) {
+      const watched = Math.round(position) - (previous ?? 0);
+      if (watched > 0 && watched <= MAX_WATCHED_SECONDS_PER_SAVE) {
+        record_usage(`playback.seconds.${service}`, watched);
+      }
+
+      if (saved >= duration) {
+        record_usage(`playback.completed.${service}`);
+      }
+    }
 
     logger().trace({ video_id: id, position }, "Video progression updated");
   }

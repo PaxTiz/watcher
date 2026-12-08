@@ -23,6 +23,7 @@ export default class UsersService extends AbstractService {
         twitch: integrations.find((c) => c.service === "twitch")?.service_id ?? null,
       },
       is_onboarded: user.is_onboarded,
+      role: user.role,
       created_at: user.created_at,
       last_login_at: user.last_login_at,
     };

@@ -39,6 +39,8 @@ import type {
   UpdateLargeThumbnailOutput,
   UpdatePaletteInput,
   UpdatePaletteOutput,
+  FindProgressionInput,
+  FindProgressionOutput,
   UpsertProgressionInput,
   UpsertProgressionOutput,
 } from "../../types/videos";
@@ -446,6 +448,20 @@ export async function show_for_user({
     .where("user_id", "=", user_id)
     .where("video_id", "=", video_id)
     .execute();
+}
+
+export async function find_progression({
+  user_id,
+  video_id,
+}: FindProgressionInput): Promise<FindProgressionOutput> {
+  const row = await useDatabase()
+    .selectFrom("users_videos_progression")
+    .select("position")
+    .where("user_id", "=", user_id)
+    .where("video_id", "=", video_id)
+    .executeTakeFirst();
+
+  return row?.position ?? null;
 }
 
 export async function upsert_progression({

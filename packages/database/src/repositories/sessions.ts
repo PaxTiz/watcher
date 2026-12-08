@@ -32,6 +32,13 @@ export async function create({ data, options }: CreateInput): Promise<CreateOutp
       .where("expires_at", "<=", sql<string>`CURRENT_TIMESTAMP`)
       .execute();
 
+    const now = new Date().toISOString();
+    await database
+      .updateTable("users")
+      .set({ last_login_at: now, last_seen_at: now })
+      .where("id", "=", data.user_id)
+      .execute();
+
     return database.insertInto("sessions").values(data).returning("id").executeTakeFirstOrThrow();
   });
 }
@@ -52,7 +59,7 @@ export async function find_active_with_user({
     .select([
       "sessions.login_with",
       "sessions.login_with_id",
-      "sessions.last_seen_at",
+      "sessions.last_seen_at as session_last_seen_at",
       "google.service_id as google_id",
       "twitch.service_id as twitch_id",
       "google.invalid_at as google_invalid_at",
@@ -85,14 +92,14 @@ export async function find_authenticated_at({
     .executeTakeFirst();
 }
 
-export async function touch({ id, options }: TouchInput): Promise<TouchOutput> {
+export async function touch({ id, user_id, options }: TouchInput): Promise<TouchOutput> {
   const database = resolveDatabase(options);
+  const now = new Date().toISOString();
 
-  await database
-    .updateTable("sessions")
-    .set({ last_seen_at: new Date().toISOString() })
-    .where("id", "=", id)
-    .execute();
+  await Promise.all([
+    database.updateTable("sessions").set({ last_seen_at: now }).where("id", "=", id).execute(),
+    database.updateTable("users").set({ last_seen_at: now }).where("id", "=", user_id).execute(),
+  ]);
 }
 
 export async function mark_authenticated({

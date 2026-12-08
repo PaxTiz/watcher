@@ -6,14 +6,18 @@ import { useI18n } from "#imports";
 import { CLEAN_ERROR_SYMBOL, HAS_FORM_SINGLE_ERROR_SYMBOL } from "../types/forms";
 
 const modelValue = defineModel<string>();
-const props = defineProps<{
-  placeholder?: string;
-  items: Array<{
-    label: string;
-    value: T;
-    disabled?: boolean;
-  }>;
-}>();
+const props = withDefaults(
+  defineProps<{
+    placeholder?: string;
+    clearable?: boolean;
+    items: Array<{
+      label: string;
+      value: T;
+      disabled?: boolean;
+    }>;
+  }>(),
+  { clearable: true },
+);
 
 const { t } = useI18n();
 
@@ -63,7 +67,11 @@ defineExpose({
             :side-offset="5"
           >
             <SelectViewport>
-              <SelectItem value="none" class="menu-item data-[state=checked]:font-medium">
+              <SelectItem
+                v-if="props.clearable"
+                value="none"
+                class="menu-item data-[state=checked]:font-medium"
+              >
                 <SelectItemText class="flex-1">{{ placeholder ?? "-" }}</SelectItemText>
                 <SelectItemIndicator class="ml-auto flex shrink-0">
                   <Icon name="lucide:check" class="!text-alt" />

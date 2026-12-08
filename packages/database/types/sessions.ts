@@ -14,8 +14,9 @@ export type CreateOutput = Pick<DatabaseSchema["sessions"], "id">;
 
 export type FindActiveWithUserInput = { id: string };
 export type FindActiveWithUserOutput =
-  | (Pick<DatabaseSchema["sessions"], "login_with" | "login_with_id" | "last_seen_at"> &
+  | (Pick<DatabaseSchema["sessions"], "login_with" | "login_with_id"> &
       DatabaseSchema["users"] & {
+        session_last_seen_at: DatabaseSchema["sessions"]["last_seen_at"];
         google_id: string | null;
         twitch_id: string | null;
         google_invalid_at: DatabaseSchema["credentials"]["invalid_at"];
@@ -36,7 +37,7 @@ export type FindAuthenticatedAtOutput =
   | Pick<DatabaseSchema["sessions"], "authenticated_at">
   | undefined;
 
-export type TouchInput = { id: string; options?: RepositoryContext };
+export type TouchInput = { id: string; user_id: string; options?: RepositoryContext };
 export type TouchOutput = void;
 
 export type MarkAuthenticatedInput = { id: string; options?: RepositoryContext };

@@ -90,7 +90,7 @@ export type FindThumbnailsOutput =
 
 export type FindAllBySubscriptionInput = { service: SubscriptionType; subscription_id: string };
 export type FindAllBySubscriptionOutput = Array<
-  Omit<DatabaseSchema["videos"], "search" | "content_type" | "checked_at">
+  Omit<DatabaseSchema["videos"], "search" | "content_type" | "checked_at" | "inserted_at">
 >;
 
 export type FindAllWithoutPaletteInput = { after_id: string | null; limit: number };
@@ -149,6 +149,9 @@ export type UpsertProgressionInput = {
   options?: RepositoryContext;
 };
 export type UpsertProgressionOutput = void;
+
+export type FindProgressionInput = { user_id: string; video_id: string };
+export type FindProgressionOutput = number | null;
 
 export type UpdateMetadataManyData = {
   id: string;

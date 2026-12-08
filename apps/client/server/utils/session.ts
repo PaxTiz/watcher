@@ -39,8 +39,9 @@ export const start_user_session = async (
       twitch: user.integrations.twitch,
     },
     is_onboarded: user.is_onboarded,
+    role: user.role,
     created_at: user.created_at,
-    last_login_at: user.last_login_at,
+    last_login_at: new Date().toISOString(),
     login_with,
   };
 
@@ -76,4 +77,14 @@ export const require_recent_authentication = async (event: RequestEvent) => {
   if (!(await services.sessions.is_recently_authenticated(require_session_id(event)))) {
     throw createError({ status: 403, message: "reauthentication_required" });
   }
+};
+
+export const require_admin = (event: RequestEvent): User => {
+  const user = require_user(event);
+
+  if (user.role !== "admin") {
+    throw createError({ status: 404, message: "route_not_found" });
+  }
+
+  return user;
 };

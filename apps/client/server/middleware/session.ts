@@ -31,13 +31,15 @@ export default defineEventHandler(async (event) => {
     throw createError({ status: 403, message: "invalid_origin" });
   }
 
+  const is_admin_route = pathname.startsWith("/api/admin/");
+
   if (!getCookie(event, "nuxt-auth-session")) {
-    return;
+    return reject_admin_route(is_admin_route);
   }
 
   const { user, secure } = await getUserSession(event);
   if (!user) {
-    return;
+    return reject_admin_route(is_admin_route);
   }
 
   const session_id = secure?.session_id;
@@ -58,9 +60,17 @@ export default defineEventHandler(async (event) => {
     );
 
     await clearUserSession(event);
-    return;
+    return reject_admin_route(is_admin_route);
   }
 
   event.context.user = database_user;
   event.context.session_id = session_id;
+
+  reject_admin_route(is_admin_route && database_user.role !== "admin");
 });
+
+const reject_admin_route = (reject: boolean) => {
+  if (reject) {
+    throw createError({ status: 404, message: "route_not_found" });
+  }
+};

@@ -3,6 +3,8 @@ import type {
   PasskeyTransport,
   SessionLoginWith,
   SubscriptionType,
+  AdminAction,
+  UserRole,
   VideoContentType,
   VideoPalette,
 } from "@watcher/common";
@@ -15,9 +17,13 @@ export type UserTable = {
 
   is_onboarded: boolean;
 
+  role: ColumnType<UserRole, UserRole | undefined, UserRole>;
+
   created_at: ColumnType<string, string | undefined, never>;
 
-  last_login_at: ColumnType<string, string | undefined, never>;
+  last_login_at: ColumnType<string, string | undefined, string>;
+
+  last_seen_at: ColumnType<string | null, never, string>;
 };
 
 export type SubscriptionTable = {
@@ -99,6 +105,8 @@ export type VideoTable = {
   content_type: ColumnType<VideoContentType, VideoContentType | undefined, VideoContentType>;
 
   checked_at: string | null;
+
+  inserted_at: ColumnType<string | null, never, never>;
 };
 
 export type SubscriptionSyncTable = {
@@ -223,6 +231,28 @@ export type ExternalRequestTable = {
   rate_limited: number;
 };
 
+export type AdminActionTable = {
+  id: Generated<string>;
+
+  admin_id: string | null;
+
+  action: AdminAction;
+
+  target_user_id: string;
+
+  payload: ColumnType<Record<string, unknown>, string | undefined, never>;
+
+  created_at: ColumnType<string, string | undefined, never>;
+};
+
+export type DailyStatTable = {
+  day: string;
+
+  name: string;
+
+  value: ColumnType<string, number, number>;
+};
+
 export type RateLimitTable = {
   type: string;
 
@@ -256,6 +286,8 @@ export type DatabaseInterface = {
   users_videos_progression: UsersVideosProgressionTable;
   rate_limits: RateLimitTable;
   external_requests: ExternalRequestTable;
+  admin_actions: AdminActionTable;
+  daily_stats: DailyStatTable;
   webauthn_challenges: WebauthnChallengeTable;
 };
 

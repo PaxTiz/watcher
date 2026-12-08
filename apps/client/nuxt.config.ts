@@ -100,7 +100,13 @@ export default defineNuxtConfig({
     },
 
     scheduledTasks: {
-      "0 * * * *": ["database:purge", "subscriptions:sync", "twitch:eventsub", "sync:health"],
+      "0 * * * *": [
+        "database:purge",
+        "subscriptions:sync",
+        "twitch:eventsub",
+        "sync:health",
+        "stats:snapshot",
+      ],
       "*/10 * * * *": ["youtube:websub", "twitch:expire"],
       "* * * * *": ["youtube:feeds", "twitch:channels"],
     },

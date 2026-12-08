@@ -73,8 +73,8 @@ export default class SessionsService extends AbstractService {
     }
 
     // Keeps track of the session activity, without writing on every request
-    if (Date.now() - new Date(row.last_seen_at).getTime() > LAST_SEEN_THROTTLE) {
-      await sessions.touch({ id });
+    if (Date.now() - new Date(row.session_last_seen_at).getTime() > LAST_SEEN_THROTTLE) {
+      await sessions.touch({ id, user_id: row.id });
     }
 
     return {
@@ -89,6 +89,7 @@ export default class SessionsService extends AbstractService {
         twitch: !!row.twitch_invalid_at,
       },
       is_onboarded: row.is_onboarded,
+      role: row.role,
       created_at: row.created_at,
       last_login_at: row.last_login_at,
       login_with: {

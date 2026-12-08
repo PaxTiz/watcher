@@ -1,4 +1,5 @@
 import type { SessionLoginWith } from "../types/sessions";
+import type { UserRole } from "../types/users";
 
 export type UserResource = {
   id: string;
@@ -11,6 +12,8 @@ export type UserResource = {
   };
 
   is_onboarded: boolean;
+
+  role: UserRole;
 
   created_at: string;
 

@@ -32,6 +32,17 @@ const onSelect = async (key: string, value: string) => {
 };
 
 const items = computed<Array<DropdownItem>>(() => [
+  ...(user.value?.role === "admin"
+    ? [
+        {
+          key: "admin",
+          label: t("admin.title"),
+          value: "admin",
+          icon: "lucide:shield",
+          on_select: () => navigateTo("/admin"),
+        },
+      ]
+    : []),
   {
     key: "settings",
     label: t("nav.settings"),
