@@ -15,7 +15,7 @@ const { subscription } = defineProps<{
 
 const { t } = useI18n();
 const refresh = inject<VideoCurrentRefreshType>(VIDEO_CURRENT_REFRESH_SYMBOL);
-const { forceRefresh: refresh_subscriptions } = useSubscriptions();
+const refresh_subscriptions = useRefreshSubscriptions();
 const { dates } = useFormatter();
 
 const service_name = computed(() =>
@@ -23,7 +23,6 @@ const service_name = computed(() =>
 );
 
 const is_favorite_pending = ref(false);
-const is_hidden_pending = ref(false);
 
 const toggle_favorite = async () => {
   const was_favorite = subscription.is_favorite;
@@ -48,22 +47,20 @@ const toggle_favorite = async () => {
   );
 };
 
-const toggle_hidden = async () => {
-  if (!subscription.is_hidden) {
-    const ok = await useWatcherConfirm({
-      title: t("subscriptions.hide.title"),
-      description: t("subscriptions.hide.description", { name: subscription.name }),
-      confirmLabel: t("subscriptions.hide.action"),
-    });
-    if (!ok) {
-      return;
-    }
+const is_hidden_pending = ref(false);
+
+const hide = async () => {
+  const ok = await useWatcherConfirm({
+    title: t("subscriptions.hide.title"),
+    description: t("subscriptions.hide.description", { name: subscription.name }),
+    confirmLabel: t("subscriptions.hide.action"),
+  });
+  if (!ok) {
+    return;
   }
 
-  const action = subscription.is_hidden ? "show" : "hide";
-
   is_hidden_pending.value = true;
-  const { error } = await callApi(`/api/subscriptions/${subscription.id}/${action}`, {
+  const { error } = await callApi(`/api/subscriptions/${subscription.id}/hide`, {
     method: "POST",
   });
   is_hidden_pending.value = false;
@@ -73,7 +70,11 @@ const toggle_hidden = async () => {
     return;
   }
 
-  await Promise.all([refresh?.(), refresh_subscriptions()]);
+  await refresh_subscriptions();
+
+  toast.success(t("subscriptions.hide.success"));
+
+  await navigateTo("/");
 };
 </script>
 
@@ -138,16 +139,13 @@ const toggle_hidden = async () => {
             )
           "
           :loading="is_favorite_pending"
-          :disabled="subscription.is_hidden"
           @click="toggle_favorite"
         />
         <WatcherButton
-          :icon="subscription.is_hidden ? 'lucide:eye' : 'lucide:eye-off'"
-          :label="
-            t(subscription.is_hidden ? 'subscriptions.hide.show' : 'subscriptions.hide.action')
-          "
+          icon="lucide:eye-off"
+          :label="t('subscriptions.hide.action')"
           :loading="is_hidden_pending"
-          @click="toggle_hidden"
+          @click="hide"
         />
         <WatcherButton
           icon="lucide:external-link"
@@ -158,13 +156,5 @@ const toggle_hidden = async () => {
         />
       </div>
     </div>
-
-    <p
-      v-if="subscription.is_hidden"
-      class="text-ui-text-muted bg-ui-text/[0.05] mt-5 flex items-center gap-2 rounded-2xl px-4 py-3 text-sm"
-    >
-      <Icon name="lucide:eye-off" class="shrink-0" />
-      {{ t("subscriptions.hide.notice") }}
-    </p>
   </header>
 </template>

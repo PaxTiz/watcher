@@ -19,12 +19,7 @@ const { filters, filters_debounced } = useVideosFilters(
 );
 
 const http_key = computed(() => `subscription_${subscription.id}_videos`);
-const { data: videos, status, refresh } = await useVideos(filters_debounced, { key: http_key });
-
-watch(
-  () => subscription.is_hidden,
-  () => refresh(),
-);
+const { data: videos, status } = await useVideos(filters_debounced, { key: http_key });
 
 usePageAmbient(() => videos.value?.items[0]);
 
@@ -37,11 +32,11 @@ onUnmounted(() => {
   <div class="space-y-10">
     <SubscriptionDetailsHeader
       :subscription="subscription"
-      :total-videos="subscription.is_hidden ? undefined : videos?.total"
+      :total-videos="videos?.total"
       :palette="videos?.items[0]?.palette"
     />
 
-    <section v-if="!subscription.is_hidden">
+    <section>
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h2 class="font-display text-ui-text text-base font-medium">{{ t("nav.videos") }}</h2>
 

@@ -5,6 +5,8 @@ import type {
   FindAllByUserOutput,
   FindAllForSyncInput,
   FindAllForSyncOutput,
+  FindAllHiddenByUserInput,
+  FindAllHiddenByUserOutput,
   FindOneByUserInput,
   FindOneByUserOutput,
   UpsertInput,
@@ -18,7 +20,16 @@ export async function find_all_by_user({
   user_id,
 }: FindAllByUserInput): Promise<FindAllByUserOutput> {
   return select_subscriptions_with_user_state(user_id)
-    .orderBy("user_subscriptions.is_hidden", "asc")
+    .where("user_subscriptions.is_hidden", "=", false)
+    .orderBy("subscriptions.name", "asc")
+    .execute();
+}
+
+export async function find_all_hidden_by_user({
+  user_id,
+}: FindAllHiddenByUserInput): Promise<FindAllHiddenByUserOutput> {
+  return select_subscriptions_with_user_state(user_id)
+    .where("user_subscriptions.is_hidden", "=", true)
     .orderBy("subscriptions.name", "asc")
     .execute();
 }
@@ -28,6 +39,7 @@ export async function find_one_by_user({
   identifier,
 }: FindOneByUserInput): Promise<FindOneByUserOutput> {
   return select_subscriptions_with_user_state(user_id)
+    .where("user_subscriptions.is_hidden", "=", false)
     .where(whereSubscriptionIdentifier(identifier))
     .executeTakeFirst();
 }

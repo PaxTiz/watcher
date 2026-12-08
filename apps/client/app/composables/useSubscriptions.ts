@@ -1,6 +1,7 @@
 import type { SubscriptionResource } from "@watcher/common";
 
 const KEY = "subscriptions.all";
+const HIDDEN_KEY = "subscriptions.hidden";
 
 export const useSubscriptions = () => {
   const { data, error, refresh, status, clear } = useAppFetch<Array<SubscriptionResource>>(
@@ -48,9 +49,40 @@ export const useSubscriptions = () => {
   };
 };
 
+export const useHiddenSubscriptions = () => {
+  const { data, error, refresh, status, clear } = useAppFetch<Array<SubscriptionResource>>(
+    "/api/subscriptions/hidden",
+    {
+      key: HIDDEN_KEY,
+      getCachedData(k, nuxtApp, { cause }) {
+        if (cause === "refresh:manual" || cause === "refresh:hook") {
+          return undefined;
+        }
+
+        const { data } = useNuxtData<Array<SubscriptionResource>>(k);
+        return data.value;
+      },
+    },
+  );
+
+  const forceRefresh = async () => {
+    return refresh({ cause: "refresh:manual" });
+  };
+
+  return {
+    data,
+    error,
+    refresh,
+    forceRefresh,
+    status,
+    clear,
+  };
+};
+
 // For components rendered many times, which only need to trigger a refresh
 export const useRefreshSubscriptions = () => {
   const nuxtApp = useNuxtApp();
 
-  return () => nuxtApp.runWithContext(() => refreshNuxtData(KEY));
+  return () =>
+    nuxtApp.runWithContext(() => Promise.all([refreshNuxtData(KEY), refreshNuxtData(HIDDEN_KEY)]));
 };

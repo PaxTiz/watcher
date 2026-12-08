@@ -231,7 +231,7 @@ export default {
     filter_label: "Filter subscriptions",
     filter_by_service: "Filter by service",
     all_services: "All services",
-    hidden: "Hidden",
+    hidden_section: "Hidden channels",
     new_video: "New video in the last 24 hours",
     empty: "No subscriptions found.",
     logo: "{name} logo",
@@ -254,10 +254,14 @@ export default {
       show: "Show again",
       title: "Hide channel",
       description:
-        "Videos from {name} will no longer appear in your feed. You can show it again from this page.",
-      notice:
-        "This channel is hidden: its videos are no longer accessible. Show it again to get them back.",
+        "Videos from {name} will no longer appear in your feed and the channel will no longer be accessible. You can show it again from the hidden channels list.",
+      success: "The channel has been hidden",
       failed: "Updating the channel failed, please try again later",
+    },
+    show: {
+      action: "Show {name} again",
+      success: "{name} has been shown again",
+      failed: "Showing the channel again failed, please try again later",
     },
   },
 

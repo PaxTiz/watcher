@@ -15,6 +15,9 @@ export type SubscriptionWithUserState = Pick<
 export type FindAllByUserInput = { user_id: string };
 export type FindAllByUserOutput = Array<SubscriptionWithUserState>;
 
+export type FindAllHiddenByUserInput = { user_id: string };
+export type FindAllHiddenByUserOutput = Array<SubscriptionWithUserState>;
+
 export type FindOneByUserInput = { user_id: string; identifier: SubscriptionIdentifier };
 export type FindOneByUserOutput = SubscriptionWithUserState | undefined;
 

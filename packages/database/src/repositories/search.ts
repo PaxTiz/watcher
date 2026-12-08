@@ -52,6 +52,7 @@ export async function find_channels({
   limit,
 }: FindChannelsInput): Promise<FindChannelsOutput> {
   return select_subscriptions_with_user_state(user_id)
+    .where("user_subscriptions.is_hidden", "=", false)
     .where(
       sql<boolean>`(
         f_unaccent(lower(subscriptions.name)) LIKE '%' || f_unaccent(lower(${escape_like(query)})) || '%'
@@ -62,7 +63,6 @@ export async function find_channels({
       sql`word_similarity(f_unaccent(lower(${query})), f_unaccent(lower(subscriptions.name)))`,
       "desc",
     )
-    .orderBy("user_subscriptions.is_hidden", "asc")
     .orderBy("subscriptions.name", "asc")
     .limit(limit)
     .execute();

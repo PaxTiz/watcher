@@ -28,6 +28,12 @@ export default class SubscriptionsService extends AbstractService {
     return rows.map((row) => this.to_resource(row));
   }
 
+  async find_all_hidden(user: User): Promise<Array<SubscriptionResource>> {
+    const rows = await subscriptions.find_all_hidden_by_user({ user_id: user.id });
+
+    return rows.map((row) => this.to_resource(row));
+  }
+
   async find_one(user: User, id_or_slug: string): Promise<SubscriptionDetailsResource> {
     const row = await findOrFail(
       subscriptions.find_one_by_user({

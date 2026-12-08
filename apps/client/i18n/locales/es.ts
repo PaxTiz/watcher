@@ -237,7 +237,7 @@ export default {
     filter_label: "Filtrar las suscripciones",
     filter_by_service: "Filtrar por servicio",
     all_services: "Todos los servicios",
-    hidden: "Oculto",
+    hidden_section: "Canales ocultos",
     new_video: "Nuevo vídeo en las últimas 24 horas",
     empty: "No se ha encontrado ninguna suscripción.",
     logo: "Logo de {name}",
@@ -260,10 +260,14 @@ export default {
       show: "Volver a mostrar",
       title: "Ocultar el canal",
       description:
-        "Los vídeos de {name} dejarán de aparecer en tu feed. Podrás volver a mostrarlo desde esta página.",
-      notice:
-        "Este canal está oculto: sus vídeos ya no son accesibles. Vuelve a mostrarlo para recuperarlos.",
+        "Los vídeos de {name} dejarán de aparecer en tu feed y el canal dejará de estar accesible. Podrás volver a mostrarlo desde la lista de canales ocultos.",
+      success: "El canal se ha ocultado",
       failed: "No se ha podido modificar el canal, inténtalo más tarde",
+    },
+    show: {
+      action: "Volver a mostrar {name}",
+      success: "{name} se ha vuelto a mostrar",
+      failed: "No se ha podido volver a mostrar el canal, inténtalo más tarde",
     },
   },
 

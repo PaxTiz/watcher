@@ -8,7 +8,7 @@ const emit = defineEmits<{ seek: [seconds: number] }>();
 
 const { t } = useI18n();
 const { dates } = useFormatter();
-const { forceRefresh: refresh_subscriptions } = useSubscriptions();
+const refresh_subscriptions = useRefreshSubscriptions();
 const { on_toggle_subscription_favorite } = useVideo(video);
 
 const is_favorite = ref(video.author.is_favorite);

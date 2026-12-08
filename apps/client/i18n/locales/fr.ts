@@ -236,7 +236,7 @@ export default {
     filter_label: "Filtrer les abonnements",
     filter_by_service: "Filtrer par service",
     all_services: "Tous les services",
-    hidden: "Masqué",
+    hidden_section: "Chaînes masquées",
     new_video: "Nouvelle vidéo ces dernières 24 heures",
     empty: "Aucun abonnement trouvé.",
     logo: "Logo de {name}",
@@ -259,10 +259,14 @@ export default {
       show: "Réafficher",
       title: "Masquer la chaîne",
       description:
-        "Les vidéos de {name} n'apparaîtront plus dans votre flux. Vous pourrez la réafficher depuis cette page.",
-      notice:
-        "Cette chaîne est masquée : ses vidéos ne sont plus accessibles. Réaffichez-la pour les retrouver.",
+        "Les vidéos de {name} n'apparaîtront plus dans votre flux et la chaîne ne sera plus accessible. Vous pourrez la réafficher depuis la liste des chaînes masquées.",
+      success: "La chaîne a été masquée",
       failed: "La modification de la chaîne a échoué, réessayez plus tard",
+    },
+    show: {
+      action: "Réafficher {name}",
+      success: "{name} a été réaffichée",
+      failed: "Le réaffichage de la chaîne a échoué, réessayez plus tard",
     },
   },
 

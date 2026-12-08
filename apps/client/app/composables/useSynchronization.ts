@@ -4,7 +4,7 @@ const POLL_INTERVAL = 2000;
 
 export const useSynchronization = () => {
   const is_synchronising = useState("synchronization.running", () => false);
-  const { forceRefresh: refresh_subscriptions } = useSubscriptions();
+  const refresh_subscriptions = useRefreshSubscriptions();
   const { t } = useNuxtApp().$i18n;
 
   const error_message = (error: ApiError) => {

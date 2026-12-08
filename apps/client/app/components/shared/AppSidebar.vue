@@ -45,9 +45,7 @@ const nav_items = computed<
   },
 ]);
 
-const rail_subscriptions = computed(() =>
-  [...favorites.value, ...others.value.filter((s) => !s.is_hidden)].slice(0, 12),
-);
+const rail_subscriptions = computed(() => [...favorites.value, ...others.value].slice(0, 12));
 
 const has_new_video = (sub: SubscriptionResource) => {
   return !!sub.last_video_at && differenceInHours(new Date(), sub.last_video_at) < 24;
