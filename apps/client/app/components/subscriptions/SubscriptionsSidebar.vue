@@ -185,5 +185,7 @@ const is_active = (sub: SubscriptionResource) => route.path === `/subscriptions/
         {{ t("subscriptions.empty") }}
       </p>
     </div>
+
+    <SubscriptionsPlanUsage />
   </div>
 </template>

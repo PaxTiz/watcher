@@ -210,11 +210,93 @@ export default {
 
   settings: {
     heading: "My account",
+    tabs: {
+      account: "Account",
+      security: "Security",
+      billing: "Subscription",
+      appearance: "Appearance",
+    },
     linked_accounts: {
       title: "Linked accounts",
       description: "Your YouTube and Twitch subscriptions are fetched from these accounts.",
     },
     interface: "Interface",
+    billing: {
+      title: "Subscription",
+      description: "Your current plan and the other available plans.",
+      current_plan: {
+        renews_on: "Renews on {date} · {price}/month",
+        manage: "Manage",
+        badge: "Current plan",
+        free: "You are on the free plan.",
+      },
+      usage: {
+        title: "Followed channels",
+        count: "{used} / {limit}",
+        unlimited: "{used} channels, unlimited",
+      },
+      checkout: {
+        title: "Switch to {plan}",
+        period: "Monthly subscription",
+        promo_months: "First {months} months (−30%)",
+        after: "Then",
+        price_label: "Price",
+        renewal:
+          "No commitment, cancel anytime. After the first {months} months, the subscription automatically renews at {price}/month.",
+        renewal_no_promo:
+          "No commitment, cancel anytime. The subscription automatically renews at {price}/month.",
+        continue: "Continue to checkout",
+        stub: "Payments are not wired up yet — design mockup.",
+      },
+      plans: {
+        choose: "Choose this plan",
+        downgrade: "Switch back to this plan",
+        per_month: "/month",
+        promo_caption: "First 3 months, then {price}/month",
+        free: {
+          name: "Free",
+          features: {
+            channels: "30 followed channels",
+            depth: "Feed of the last 30 days",
+            core: "Resume, favorites, search",
+          },
+        },
+        basic: {
+          name: "Basic",
+          features: {
+            channels: "75 followed channels",
+            depth: "Feed of the last 6 months",
+            reminders: "Release reminders",
+            filters: "1 saved filter",
+          },
+        },
+        advanced: {
+          name: "Advanced",
+          features: {
+            channels: "150 followed channels",
+            depth: "Feed of the last 2 years",
+            guests: "Guest alerts",
+            filters: "Unlimited saved filters",
+          },
+        },
+        pro: {
+          name: "Pro",
+          features: {
+            channels: "Unlimited channels",
+            depth: "Full history",
+            beta: "Early access to new features",
+          },
+        },
+      },
+      invoices: {
+        title: "Payment history",
+        description: "Your invoices, downloadable at any time.",
+        paid: "Paid",
+        download: "Download invoice",
+        label: "{plan} subscription",
+        label_promo: "{plan} subscription (launch offer)",
+      },
+    },
     danger: "Danger zone",
     delete_account: {
       title: "Delete my account",
@@ -227,6 +309,12 @@ export default {
   },
 
   subscriptions: {
+    plan_usage: {
+      count: "{used} / {limit} channels",
+      manage: "Manage plan",
+      near_limit: "You are approaching your plan limit ({used} of {limit} channels followed).",
+      limit_reached: "Plan limit reached. Upgrade to follow more channels.",
+    },
     filter: "Filter {count} subscriptions",
     filter_label: "Filter subscriptions",
     filter_by_service: "Filter by service",

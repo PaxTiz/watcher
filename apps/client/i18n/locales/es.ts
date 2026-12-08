@@ -216,11 +216,93 @@ export default {
 
   settings: {
     heading: "Mi cuenta",
+    tabs: {
+      account: "Cuenta",
+      security: "Seguridad",
+      billing: "Suscripción",
+      appearance: "Apariencia",
+    },
     linked_accounts: {
       title: "Cuentas vinculadas",
       description: "Tus suscripciones de YouTube y Twitch se obtienen de estas cuentas.",
     },
     interface: "Interfaz",
+    billing: {
+      title: "Suscripción",
+      description: "Tu plan actual y los demás planes disponibles.",
+      current_plan: {
+        renews_on: "Se renueva el {date} · {price}/mes",
+        manage: "Gestionar",
+        badge: "Plan actual",
+        free: "Estás en el plan gratuito.",
+      },
+      usage: {
+        title: "Canales seguidos",
+        count: "{used} / {limit}",
+        unlimited: "{used} canales, ilimitados",
+      },
+      checkout: {
+        title: "Pasar a {plan}",
+        period: "Suscripción mensual",
+        promo_months: "{months} primeros meses (−30 %)",
+        after: "Después",
+        price_label: "Precio",
+        renewal:
+          "Sin compromiso, cancelable en cualquier momento. Tras los {months} primeros meses, la suscripción se renueva automáticamente a {price}/mes.",
+        renewal_no_promo:
+          "Sin compromiso, cancelable en cualquier momento. La suscripción se renueva automáticamente a {price}/mes.",
+        continue: "Continuar al pago",
+        stub: "Los pagos aún no están conectados — maqueta de diseño.",
+      },
+      plans: {
+        choose: "Elegir este plan",
+        downgrade: "Volver a este plan",
+        per_month: "/mes",
+        promo_caption: "3 primeros meses, después {price}/mes",
+        free: {
+          name: "Gratis",
+          features: {
+            channels: "30 canales seguidos",
+            depth: "Hilos de los últimos 30 días",
+            core: "Reanudación, favoritos, búsqueda",
+          },
+        },
+        basic: {
+          name: "Basic",
+          features: {
+            channels: "75 canales seguidos",
+            depth: "Hilos de los últimos 6 meses",
+            reminders: "Recordatorios de estrenos",
+            filters: "1 filtro guardado",
+          },
+        },
+        advanced: {
+          name: "Advanced",
+          features: {
+            channels: "150 canales seguidos",
+            depth: "Hilos de los últimos 2 años",
+            guests: "Alertas de invitados",
+            filters: "Filtros guardados ilimitados",
+          },
+        },
+        pro: {
+          name: "Pro",
+          features: {
+            channels: "Canales ilimitados",
+            depth: "Historial completo",
+            beta: "Novedades en acceso anticipado",
+          },
+        },
+      },
+      invoices: {
+        title: "Historial de pagos",
+        description: "Tus facturas, descargables en cualquier momento.",
+        paid: "Pagado",
+        download: "Descargar la factura",
+        label: "Suscripción {plan}",
+        label_promo: "Suscripción {plan} (oferta de lanzamiento)",
+      },
+    },
     danger: "Zona de peligro",
     delete_account: {
       title: "Eliminar mi cuenta",
@@ -233,6 +315,13 @@ export default {
   },
 
   subscriptions: {
+    plan_usage: {
+      count: "{used} / {limit} canales",
+      manage: "Gestionar el plan",
+      near_limit: "Te estás acercando al límite de tu plan ({used} de {limit} canales seguidos).",
+      limit_reached:
+        "Límite de tu plan alcanzado. Pasa a un plan superior para seguir más canales.",
+    },
     filter: "Filtrar {count} suscripciones",
     filter_label: "Filtrar las suscripciones",
     filter_by_service: "Filtrar por servicio",
