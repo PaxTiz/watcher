@@ -173,8 +173,11 @@ const emptyMessage = computed(() => {
 
 const { numbers, videos: videosFormatter } = useFormatter();
 
+const palette = useTemplateRef<{ focus_search: () => void } | null>("palette");
+
 const setFilter = (key: string, value: string) => {
   (filters as Record<"duration" | "sort", string>)[key as "duration" | "sort"] = value;
+  palette.value?.focus_search();
 };
 
 const chipUi = (active: boolean) => ({
@@ -186,6 +189,7 @@ const chipUi = (active: boolean) => ({
 
 <template>
   <WatcherCommandPalette
+    ref="palette"
     v-model:search="query"
     :items="items"
     :loading="loading"

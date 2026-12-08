@@ -11,9 +11,16 @@ const emit = defineEmits<{ toggle: [] }>();
 const { t } = useI18n();
 const route = useRoute();
 const { search, go_to_results, clear_search } = useGlobalSearch();
-const { open_search: on_search } = useSearchPalette();
+const { open_search } = useSearchPalette();
 const { hint } = useShortcutHints();
 const { favorites, others } = useSubscriptions();
+
+const close_overlay = inject<(() => void) | undefined>("__CLOSE__", undefined);
+
+const open_search_and_close_nav = () => {
+  close_overlay?.();
+  open_search();
+};
 
 const is_favorites_feed = computed(
   () => route.path === "/videos" && route.query.is_favorite === "true",
@@ -84,7 +91,7 @@ const has_new_video = (sub: SubscriptionResource) => {
         class="text-ui-text-muted hover:bg-ui-text/10 hover:text-ui-text mx-auto flex size-10 items-center justify-center rounded-lg transition-colors"
         :aria-label="t('common.search')"
         :title="hint(t('common.search'), 'search')"
-        @click="on_search"
+        @click="open_search_and_close_nav"
       >
         <Icon name="lucide:search" class="text-lg" />
       </button>
@@ -95,7 +102,7 @@ const has_new_video = (sub: SubscriptionResource) => {
         <button
           ref="search_input"
           class="control-field text-ui-text-muted flex !h-9 w-full cursor-pointer items-center pl-9 text-left"
-          @click="on_search"
+          @click="open_search_and_close_nav"
         >
           {{ t("common.search") }}
           <AppShortcut name="search" class="ml-auto" />

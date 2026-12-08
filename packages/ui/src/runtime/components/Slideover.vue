@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { FocusScope } from "reka-ui";
 import { inject, useTemplateRef, type VNode } from "vue";
 
 const props = defineProps<{
@@ -37,13 +38,15 @@ onKeyStroke("Escape", () => __CLOSE__?.());
         side === 'right' && 'top-0 right-0 bottom-0 translate-x-0',
       ]"
     >
-      <div
-        ref="overlay"
-        class="bg-background relative flex h-full flex-col justify-between overflow-hidden rounded-2xl shadow-[0_0_0_1px_var(--ui-border),0_30px_70px_-20px_rgb(0_0_0/0.55)]"
-        :class="ui?.body ?? 'p-8'"
-      >
-        <slot />
-      </div>
+      <FocusScope as-child trapped loop>
+        <div
+          ref="overlay"
+          class="bg-background relative flex h-full flex-col justify-between overflow-hidden rounded-2xl shadow-[0_0_0_1px_var(--ui-border),0_30px_70px_-20px_rgb(0_0_0/0.55)]"
+          :class="ui?.body ?? 'p-8'"
+        >
+          <slot />
+        </div>
+      </FocusScope>
     </div>
   </div>
 </template>

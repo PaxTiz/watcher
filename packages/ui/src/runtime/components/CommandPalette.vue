@@ -7,7 +7,7 @@ import {
   ListboxItem,
   ListboxRoot,
 } from "reka-ui";
-import { computed, onBeforeUnmount, onMounted } from "vue";
+import { computed, onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 
 import { useI18n } from "#imports";
 
@@ -104,15 +104,37 @@ function onSelect(item: CommandItem<T>) {
   emit("select", item);
   if (closeOnSelect) emit("close", item);
 }
+
+const dialog = useTemplateRef("dialog");
+
+function focus_search() {
+  dialog.value?.querySelector("input")?.focus();
+}
+
+function redirectNavigationKeys(event: KeyboardEvent) {
+  if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+  const target = event.target as HTMLElement | null;
+  if (target?.tagName === "INPUT") return;
+  const input = (event.currentTarget as HTMLElement).querySelector("input");
+  if (!input) return;
+
+  event.preventDefault();
+  input.focus();
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: event.key, cancelable: true }));
+}
+
+defineExpose({ focus_search });
 </script>
 
 <template>
   <WatcherModal :ui="modalUi">
     <div
+      ref="dialog"
       role="dialog"
       aria-modal="true"
       :aria-label="title ?? t('ui.command_palette.title')"
       class="flex min-h-0 flex-1 flex-col"
+      @keydown="redirectNavigationKeys"
     >
       <ListboxRoot highlight-on-hover class="flex min-h-0 flex-1 flex-col">
         <div class="border-ui-text/10 flex h-14 shrink-0 items-center gap-3 border-b px-4">
